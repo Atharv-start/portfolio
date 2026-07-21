@@ -66,7 +66,7 @@ html {
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 body {
-  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
@@ -74,10 +74,19 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--scrollbar-track); }
-::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
 ::selection {
   background: var(--accent-primary);
   color: var(--bg-primary);
@@ -87,8 +96,13 @@ a {
   text-decoration: none;
   transition: color 0.3s ease;
 }
-a:hover { color: var(--accent-secondary); }
-img { max-width: 100%; display: block; }
+a:hover {
+  color: var(--accent-secondary);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
 /* ─── FOCUS STATES (Accessibility) ─── */
 :focus-visible {
   outline: 2px solid var(--accent-primary);
@@ -106,8 +120,12 @@ img { max-width: 100%; display: block; }
     scroll-behavior: auto !important;
   }
   .glitch::before,
-  .glitch::after { display: none; }
-  #particles-canvas { display: none; }
+  .glitch::after {
+    display: none;
+  }
+  #particles-canvas {
+    display: none;
+  }
 }
 /* ═══════════════════════════════════════════════════
    LOADING SCREEN
@@ -120,7 +138,9 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
 }
 #loading-screen.hidden {
   opacity: 0;
@@ -131,7 +151,7 @@ img { max-width: 100%; display: block; }
   text-align: center;
 }
 .loader-logo {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: clamp(1.8rem, 5vw, 3rem);
   font-weight: 800;
   color: var(--text-primary);
@@ -152,12 +172,16 @@ img { max-width: 100%; display: block; }
 .loader-bar-fill {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
   border-radius: 2px;
   transition: width 0.3s ease;
 }
 .loader-text {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.85rem;
   color: var(--text-muted);
   letter-spacing: 2px;
@@ -199,19 +223,24 @@ img { max-width: 100%; display: block; }
   position: relative;
 }
 #xp-bar::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
   height: 100%;
   width: var(--xp-progress, 0%);
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary),
+    var(--accent-tertiary)
+  );
   border-radius: 3px;
   transition: width 0.4s ease;
   box-shadow: 0 0 10px var(--accent-primary);
 }
 #xp-text {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.65rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -273,14 +302,16 @@ img { max-width: 100%; display: block; }
   left: 52px;
   background: var(--bg-card);
   color: var(--text-primary);
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.7rem;
   padding: 4px 10px;
   border-radius: 6px;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   transform: translateX(-8px);
   border: 1px solid var(--border-color);
 }
@@ -320,10 +351,18 @@ img { max-width: 100%; display: block; }
   height: 18px;
   transition: transform 0.3s ease;
 }
-[data-theme="dark"] .icon-sun { display: block; }
-[data-theme="dark"] .icon-moon { display: none; }
-[data-theme="light"] .icon-sun { display: none; }
-[data-theme="light"] .icon-moon { display: block; }
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+[data-theme="light"] .icon-moon {
+  display: block;
+}
 /* ═══════════════════════════════════════════════════
    MOBILE NAV TOGGLE
    ═══════════════════════════════════════════════════ */
@@ -353,9 +392,15 @@ img { max-width: 100%; display: block; }
   border-radius: 2px;
   transition: all 0.3s ease;
 }
-#mobile-nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-#mobile-nav-toggle.active span:nth-child(2) { opacity: 0; }
-#mobile-nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+#mobile-nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+#mobile-nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+#mobile-nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
 /* ═══════════════════════════════════════════════════
    MAIN CONTENT
    ═══════════════════════════════════════════════════ */
@@ -377,7 +422,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 3.5rem;
 }
 .section-tag {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
   color: var(--accent-primary);
   letter-spacing: 2px;
@@ -385,10 +430,14 @@ img { max-width: 100%; display: block; }
   margin-bottom: 0.5rem;
 }
 .section-title {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: clamp(1.6rem, 3.5vw, 2.4rem);
   font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -418,7 +467,7 @@ img { max-width: 100%; display: block; }
 }
 .hero-badge {
   display: inline-block;
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.75rem;
   letter-spacing: 3px;
   color: var(--accent-tertiary);
@@ -429,11 +478,16 @@ img { max-width: 100%; display: block; }
   animation: pulse-border 2s ease-in-out infinite;
 }
 @keyframes pulse-border {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.3); }
-  50% { box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(0, 255, 136, 0);
+  }
 }
 .hero-name {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: clamp(2rem, 6vw, 3.8rem);
   font-weight: 900;
   line-height: 1.1;
@@ -467,19 +521,39 @@ img { max-width: 100%; display: block; }
   clip-path: inset(80% 0 0 0);
 }
 @keyframes glitch-1 {
-  0%, 93%, 100% { transform: translate(0); }
-  94% { transform: translate(-3px, 1px); }
-  95% { transform: translate(3px, -1px); }
-  96% { transform: translate(-2px, 2px); }
+  0%,
+  93%,
+  100% {
+    transform: translate(0);
+  }
+  94% {
+    transform: translate(-3px, 1px);
+  }
+  95% {
+    transform: translate(3px, -1px);
+  }
+  96% {
+    transform: translate(-2px, 2px);
+  }
 }
 @keyframes glitch-2 {
-  0%, 93%, 100% { transform: translate(0); }
-  94% { transform: translate(3px, -1px); }
-  95% { transform: translate(-3px, 1px); }
-  96% { transform: translate(2px, -2px); }
+  0%,
+  93%,
+  100% {
+    transform: translate(0);
+  }
+  94% {
+    transform: translate(3px, -1px);
+  }
+  95% {
+    transform: translate(-3px, 1px);
+  }
+  96% {
+    transform: translate(2px, -2px);
+  }
 }
 .hero-tagline {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: clamp(0.9rem, 2vw, 1.15rem);
   color: var(--accent-primary);
   min-height: 1.8em;
@@ -495,8 +569,13 @@ img { max-width: 100%; display: block; }
   vertical-align: text-bottom;
 }
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 .hero-description {
   font-size: 1.1rem;
@@ -532,14 +611,14 @@ img { max-width: 100%; display: block; }
 }
 .stat-value {
   display: block;
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--accent-primary);
 }
 .stat-label {
   display: block;
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.65rem;
   color: var(--text-muted);
   letter-spacing: 1px;
@@ -557,7 +636,7 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 1px;
@@ -573,7 +652,11 @@ img { max-width: 100%; display: block; }
   height: 16px;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
   color: #fff;
   box-shadow: 0 4px 15px rgba(0, 240, 255, 0.25);
 }
@@ -630,7 +713,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 8px;
   color: var(--text-muted);
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.7rem;
   letter-spacing: 2px;
   animation: float 2s ease-in-out infinite;
@@ -643,8 +726,13 @@ img { max-width: 100%; display: block; }
   transform: rotate(45deg);
 }
 @keyframes float {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
 }
 /* ═══════════════════════════════════════════════════
    ABOUT SECTION
@@ -671,37 +759,45 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(180, 74, 255, 0.05));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.05),
+    rgba(180, 74, 255, 0.05)
+  );
   border-bottom: 1px solid var(--border-color);
 }
 .player-avatar {
   width: 56px;
   height: 56px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-weight: 700;
   font-size: 1rem;
   color: #fff;
   flex-shrink: 0;
 }
 .player-info h3 {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 2px;
 }
 .player-class {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
 .player-level {
   margin-left: auto;
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-tertiary);
@@ -733,7 +829,7 @@ img { max-width: 100%; display: block; }
   gap: 1rem;
 }
 .bar-label {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.7rem;
   color: var(--text-muted);
   min-width: 110px;
@@ -749,7 +845,11 @@ img { max-width: 100%; display: block; }
 .bar-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
   border-radius: 3px;
   transition: width 1.2s ease;
 }
@@ -779,7 +879,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 0.5rem;
 }
 .detail-card h4 {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 4px;
@@ -791,7 +891,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 4px;
 }
 .detail-meta {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.65rem;
   color: var(--text-muted);
   letter-spacing: 0.5px;
@@ -807,7 +907,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 2.5rem;
 }
 .filter-btn {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.75rem;
   padding: 8px 16px;
   border-radius: 8px;
@@ -844,10 +944,14 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
 }
 .skill-node::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(180, 74, 255, 0.05));
+  background: linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.05),
+    rgba(180, 74, 255, 0.05)
+  );
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -869,7 +973,7 @@ img { max-width: 100%; display: block; }
   visibility: hidden;
 }
 .skill-icon {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--accent-primary);
@@ -879,7 +983,7 @@ img { max-width: 100%; display: block; }
 }
 .skill-name {
   display: block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: "Rajdhani", sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -896,13 +1000,17 @@ img { max-width: 100%; display: block; }
   z-index: 1;
 }
 .skill-level::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
   height: 100%;
   width: var(--skill-level, 0%);
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-tertiary));
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-tertiary)
+  );
   border-radius: 2px;
   transition: width 1s ease;
 }
@@ -964,14 +1072,14 @@ img { max-width: 100%; display: block; }
   position: relative;
 }
 .skill-popup-icon {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 2rem;
   font-weight: 700;
   color: var(--accent-primary);
   margin-bottom: 0.5rem;
 }
 .skill-popup-inner h3 {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 1.2rem;
   margin-bottom: 1rem;
 }
@@ -985,12 +1093,16 @@ img { max-width: 100%; display: block; }
 .skill-popup-bar-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
   border-radius: 4px;
   transition: width 0.8s ease;
 }
 .skill-popup-level {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -1004,13 +1116,18 @@ img { max-width: 100%; display: block; }
   padding-left: 40px;
 }
 .timeline::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 14px;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+  background: linear-gradient(
+    to bottom,
+    var(--accent-primary),
+    var(--accent-secondary),
+    var(--accent-tertiary)
+  );
   border-radius: 1px;
 }
 .timeline-item {
@@ -1032,7 +1149,7 @@ img { max-width: 100%; display: block; }
   position: relative;
 }
 .marker-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -6px;
   border-radius: 50%;
@@ -1040,8 +1157,14 @@ img { max-width: 100%; display: block; }
   animation: pulse-ring 2s ease-out infinite;
 }
 @keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(2); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
 }
 .timeline-card {
   background: var(--bg-card);
@@ -1056,7 +1179,7 @@ img { max-width: 100%; display: block; }
 }
 .quest-badge {
   display: inline-block;
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -1081,7 +1204,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 1rem;
 }
 .quest-header h3 {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 1.05rem;
   font-weight: 600;
   margin-bottom: 4px;
@@ -1093,7 +1216,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 2px;
 }
 .quest-date {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
@@ -1127,7 +1250,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 0.8rem;
 }
 .tag {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.65rem;
   padding: 3px 10px;
   border-radius: 50px;
@@ -1137,7 +1260,7 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.5px;
 }
 .quest-reward {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
   color: var(--text-muted);
   padding-top: 0.5rem;
@@ -1176,7 +1299,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 1rem;
 }
 .diff-label {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.6rem;
   color: var(--text-muted);
   letter-spacing: 2px;
@@ -1187,11 +1310,15 @@ img { max-width: 100%; display: block; }
   letter-spacing: 2px;
 }
 .project-name {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: 4px;
-  background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+  background: linear-gradient(
+    135deg,
+    var(--text-primary),
+    var(--accent-primary)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1208,7 +1335,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 1rem;
 }
 .project-tech span {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.65rem;
   padding: 4px 10px;
   border-radius: 6px;
@@ -1217,7 +1344,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid rgba(0, 240, 255, 0.15);
 }
 .project-expand-hint {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.7rem;
   color: var(--text-muted);
   letter-spacing: 0.5px;
@@ -1230,7 +1357,9 @@ img { max-width: 100%; display: block; }
 .project-card-detail {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.5s ease, padding 0.5s ease;
+  transition:
+    max-height 0.5s ease,
+    padding 0.5s ease;
   padding: 0 1.5rem;
 }
 .project-card.expanded .project-card-detail {
@@ -1246,7 +1375,7 @@ img { max-width: 100%; display: block; }
   border-top: 1px solid var(--border-color);
 }
 .report-section h4 {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 4px;
@@ -1268,7 +1397,7 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.75rem;
   padding: 6px 14px;
   border-radius: 6px;
@@ -1292,7 +1421,7 @@ img { max-width: 100%; display: block; }
   background: rgba(0, 255, 136, 0.08);
 }
 .project-collapse {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.7rem;
   color: var(--text-muted);
   background: transparent;
@@ -1334,18 +1463,54 @@ img { max-width: 100%; display: block; }
   pointer-events: none;
 }
 /* Rarity colors */
-.achievement-card[data-rarity="legendary"] { border-color: rgba(255, 107, 53, 0.3); }
-.achievement-card[data-rarity="legendary"]:hover { box-shadow: 0 0 30px rgba(255, 107, 53, 0.15); }
-.achievement-card[data-rarity="legendary"] .achievement-glow { background: radial-gradient(ellipse at center, rgba(255, 107, 53, 0.08), transparent 70%); }
-.achievement-card[data-rarity="legendary"]:hover .achievement-glow { opacity: 1; }
-.achievement-card[data-rarity="epic"] { border-color: rgba(180, 74, 255, 0.3); }
-.achievement-card[data-rarity="epic"]:hover { box-shadow: 0 0 30px rgba(180, 74, 255, 0.15); }
-.achievement-card[data-rarity="epic"] .achievement-glow { background: radial-gradient(ellipse at center, rgba(180, 74, 255, 0.08), transparent 70%); }
-.achievement-card[data-rarity="epic"]:hover .achievement-glow { opacity: 1; }
-.achievement-card[data-rarity="rare"] { border-color: rgba(0, 240, 255, 0.3); }
-.achievement-card[data-rarity="rare"]:hover { box-shadow: 0 0 30px rgba(0, 240, 255, 0.15); }
-.achievement-card[data-rarity="rare"] .achievement-glow { background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.08), transparent 70%); }
-.achievement-card[data-rarity="rare"]:hover .achievement-glow { opacity: 1; }
+.achievement-card[data-rarity="legendary"] {
+  border-color: rgba(255, 107, 53, 0.3);
+}
+.achievement-card[data-rarity="legendary"]:hover {
+  box-shadow: 0 0 30px rgba(255, 107, 53, 0.15);
+}
+.achievement-card[data-rarity="legendary"] .achievement-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 107, 53, 0.08),
+    transparent 70%
+  );
+}
+.achievement-card[data-rarity="legendary"]:hover .achievement-glow {
+  opacity: 1;
+}
+.achievement-card[data-rarity="epic"] {
+  border-color: rgba(180, 74, 255, 0.3);
+}
+.achievement-card[data-rarity="epic"]:hover {
+  box-shadow: 0 0 30px rgba(180, 74, 255, 0.15);
+}
+.achievement-card[data-rarity="epic"] .achievement-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(180, 74, 255, 0.08),
+    transparent 70%
+  );
+}
+.achievement-card[data-rarity="epic"]:hover .achievement-glow {
+  opacity: 1;
+}
+.achievement-card[data-rarity="rare"] {
+  border-color: rgba(0, 240, 255, 0.3);
+}
+.achievement-card[data-rarity="rare"]:hover {
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+}
+.achievement-card[data-rarity="rare"] .achievement-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 240, 255, 0.08),
+    transparent 70%
+  );
+}
+.achievement-card[data-rarity="rare"]:hover .achievement-glow {
+  opacity: 1;
+}
 .achievement-icon {
   font-size: 2.5rem;
   margin-bottom: 0.8rem;
@@ -1353,7 +1518,7 @@ img { max-width: 100%; display: block; }
   z-index: 1;
 }
 .achievement-card h4 {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 0.3rem;
@@ -1369,7 +1534,7 @@ img { max-width: 100%; display: block; }
   z-index: 1;
 }
 .achievement-meta {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.65rem;
   color: var(--text-muted);
   display: block;
@@ -1378,16 +1543,22 @@ img { max-width: 100%; display: block; }
   z-index: 1;
 }
 .achievement-rarity {
-  font-family: 'Orbitron', monospace;
+  font-family: "Orbitron", monospace;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 3px;
   position: relative;
   z-index: 1;
 }
-.achievement-card[data-rarity="legendary"] .achievement-rarity { color: var(--accent-legendary); }
-.achievement-card[data-rarity="epic"] .achievement-rarity { color: var(--accent-secondary); }
-.achievement-card[data-rarity="rare"] .achievement-rarity { color: var(--accent-primary); }
+.achievement-card[data-rarity="legendary"] .achievement-rarity {
+  color: var(--accent-legendary);
+}
+.achievement-card[data-rarity="epic"] .achievement-rarity {
+  color: var(--accent-secondary);
+}
+.achievement-card[data-rarity="rare"] .achievement-rarity {
+  color: var(--accent-primary);
+}
 /* ═══════════════════════════════════════════════════
    CONTACT / TERMINAL
    ═══════════════════════════════════════════════════ */
@@ -1416,18 +1587,24 @@ img { max-width: 100%; display: block; }
   height: 10px;
   border-radius: 50%;
 }
-.dot.red { background: #ff5f56; }
-.dot.yellow { background: #ffbd2e; }
-.dot.green { background: #27c93f; }
+.dot.red {
+  background: #ff5f56;
+}
+.dot.yellow {
+  background: #ffbd2e;
+}
+.dot.green {
+  background: #27c93f;
+}
 .terminal-title {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
 .terminal-body {
   background: var(--code-bg);
   padding: 1.5rem;
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
 }
 .terminal-line {
@@ -1448,7 +1625,7 @@ img { max-width: 100%; display: block; }
   padding-left: 1.2rem;
 }
 .terminal-output pre {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.78rem;
   line-height: 1.7;
   color: var(--text-secondary);
@@ -1481,7 +1658,7 @@ img { max-width: 100%; display: block; }
   text-align: center;
 }
 .contact-alternatives > p {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
@@ -1496,7 +1673,7 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
   padding: 10px 20px;
   border-radius: 8px;
@@ -1526,7 +1703,7 @@ img { max-width: 100%; display: block; }
   text-align: center;
 }
 .footer-text {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.8rem;
   color: var(--text-muted);
   margin-bottom: 4px;
@@ -1538,7 +1715,7 @@ img { max-width: 100%; display: block; }
   color: var(--accent-primary);
 }
 .footer-sub {
-  font-family: 'Fira Code', monospace;
+  font-family: "Fira Code", monospace;
   font-size: 0.7rem;
   color: var(--text-muted);
   opacity: 0.6;
@@ -1549,18 +1726,30 @@ img { max-width: 100%; display: block; }
 .reveal-item {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 .reveal-item.revealed {
   opacity: 1;
   transform: translateY(0);
 }
 /* Stagger */
-.reveal-item:nth-child(2) { transition-delay: 0.1s; }
-.reveal-item:nth-child(3) { transition-delay: 0.15s; }
-.reveal-item:nth-child(4) { transition-delay: 0.2s; }
-.reveal-item:nth-child(5) { transition-delay: 0.25s; }
-.reveal-item:nth-child(6) { transition-delay: 0.3s; }
+.reveal-item:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.reveal-item:nth-child(3) {
+  transition-delay: 0.15s;
+}
+.reveal-item:nth-child(4) {
+  transition-delay: 0.2s;
+}
+.reveal-item:nth-child(5) {
+  transition-delay: 0.25s;
+}
+.reveal-item:nth-child(6) {
+  transition-delay: 0.3s;
+}
 /* ═══════════════════════════════════════════════════
    RESPONSIVE — TABLET
    ═══════════════════════════════════════════════════ */
@@ -1680,4 +1869,134 @@ img { max-width: 100%; display: block; }
     flex-direction: column;
     align-items: center;
   }
+}
+/* ═══════════════════════════════════════════════════
+   DEEP SPACE ROCKET (BACKGROUND)
+   ═══════════════════════════════════════════════════ */
+#rocket-parallax-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.15; /* Keeps it subtle against text */
+}
+
+#deep-rocket {
+  width: 120vw; /* Massive scale */
+  max-width: 1200px;
+  transform: translateY(10vh) rotate(15deg);
+  animation: rocketIdle 12s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 50px var(--accent-primary));
+}
+
+@keyframes rocketIdle {
+  0% {
+    transform: translateY(10vh) rotate(15deg);
+  }
+  100% {
+    transform: translateY(6vh) rotate(12deg);
+  }
+}
+
+.rocket-launching #deep-rocket {
+  animation: rocketLaunch 3s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+
+@keyframes rocketLaunch {
+  0% {
+    transform: translateY(10vh) rotate(15deg);
+    opacity: 0.15;
+  }
+  20% {
+    transform: translateY(12vh) rotate(15deg);
+    opacity: 0.3;
+    filter: drop-shadow(0 0 100px var(--accent-legendary));
+  }
+  100% {
+    transform: translateY(-150vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   CYBER CAT & GAMIFICATION UI
+   ═══════════════════════════════════════════════════ */
+#game-metrics {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+  font-family: "Fira Code", monospace;
+  font-size: 0.7rem;
+  color: var(--accent-primary);
+  background: var(--nav-bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+#cyber-cat {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  z-index: 500;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.1s linear; /* Smooth rotation */
+  will-change: left, top, transform;
+}
+
+.cat-head {
+  width: 40px;
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.cat-body {
+  width: 50px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--bg-card), var(--accent-secondary));
+  border-radius: 20px;
+  position: absolute;
+  bottom: 0;
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.cat-tail {
+  width: 8px;
+  height: 40px;
+  background: var(--accent-primary);
+  border-radius: 4px;
+  position: absolute;
+  right: -5px;
+  bottom: 10px;
+  transform-origin: bottom center;
+  animation: tailSwish 3s infinite ease-in-out;
+}
+
+@keyframes tailSwish {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+}
+
+/* State Classes applied via JS */
+#cyber-cat.sleeping .cat-head {
+  transform: rotate(90deg) translateY(10px);
+}
+#cyber-cat.fleeing {
+  filter: drop-shadow(0 0 20px var(--accent-legendary));
 }
