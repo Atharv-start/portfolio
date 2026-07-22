@@ -215,7 +215,7 @@
      COUNTER ANIMATION (Hero Stats)
      ═══════════════════════════════════════════════════ */
   function initCounters() {
-    const counters = document.querySelectorAll(".stat-value[data-count]");
+    const counters = document.querySelectorAll(".stat-value[data-count], .hud-value[data-count]");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -487,6 +487,7 @@
     initSkillNodes();
     initProjectCards();
     initParticles();
+    initBugGame();
   }
   /* ═══════════════════════════════════════════════════
      INITIALIZATION
@@ -498,6 +499,281 @@
     initThemeToggle();
     initSmoothScroll();
   });
+  /* ═══════════════════════════════════════════════════
+     BUG SQUASHER — Terminal game
+     Replaces the hero description + HUD stats strip.
+     Grid: 26 cols × 9 rows of monospace chars.
+     Player (@) squashes rogue processes (*%$#).
+     Bugs chase the player; overflow = game over.
+     ═══════════════════════════════════════════════════ */
+  function initBugGame() {
+    const COLS = 26, ROWS = 9;
+    const screenEl = document.getElementById("tg-screen");
+    const killsEl  = document.getElementById("tg-kills");
+    const msgEl    = document.getElementById("tg-msg");
+    const pwrEl    = document.getElementById("tg-pwr");
+    const gameEl   = document.getElementById("term-game");
+    if (!screenEl || !gameEl) return;
+
+    /* ── constants ── */
+    const EMPTY     = "\u00B7"; // middle dot ·
+    const PLAYER    = "@";
+    const SQUASH    = "\u2717"; // ✗
+    const BUG_POOL  = ["*", "%", "$", "#", "&"];
+    const MAX_BUGS  = 7;
+    const WIN_KILLS = 15;
+    const PWR_CHARS = ["\u2588\u2588\u2588", "\u2588\u2588\u2591", "\u2588\u2591\u2591", "\u2591\u2591\u2591"];
+    /* directions for idle wandering animation */
+    const DIRS = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+
+    /* ── state ── */
+    let phase      = "idle";   // idle | playing | dead | win
+    let player     = { x: Math.floor(COLS/2), y: Math.floor(ROWS/2) };
+    let bugs       = [];
+    let kills      = 0;
+    let lives      = 3;
+    let flash      = {};       // { "x,y": ticksRemaining }
+    let bugLoop    = null;
+    let spawnLoop  = null;
+    let idleLoop   = null;
+    let idleBugs   = [];
+
+    /* ── helpers ── */
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function key(x, y) { return x + "," + y; }
+    function rnd(n) { return Math.floor(Math.random() * n); }
+    function randDir() { return DIRS[rnd(DIRS.length)]; }
+
+    function buildGrid() {
+      const g = [];
+      for (let r = 0; r < ROWS; r++) g.push(Array(COLS).fill(EMPTY));
+      return g;
+    }
+
+    function renderGrid(g) {
+      let out = "";
+      for (let r = 0; r < ROWS; r++) {
+        out += g[r].join(" ") + "\n";
+      }
+      screenEl.textContent = out;
+    }
+
+    /* ── idle screen: a handful of wandering dots ── */
+    function idleScene() {
+      // init a few drifting chars
+      idleBugs = [];
+      const labels = ["@","*","*","%","$"];
+      labels.forEach((ch, i) => {
+        idleBugs.push({ x: rnd(COLS), y: rnd(ROWS), ch, dx: 0, dy: 0, t: 0 });
+      });
+      if (idleLoop) clearInterval(idleLoop);
+      idleLoop = setInterval(() => {
+        if (phase !== "idle") { clearInterval(idleLoop); return; }
+        const g = buildGrid();
+        idleBugs.forEach(b => {
+          b.t++;
+          if (b.t % 4 === 0) {
+            const d = randDir();
+            b.x = clamp(b.x + d.x, 0, COLS - 1);
+            b.y = clamp(b.y + d.y, 0, ROWS - 1);
+          }
+          g[b.y][b.x] = b.ch;
+        });
+        // centre prompt
+        const prompt = "[ CLICK TO HUNT BUGS ]";
+        const px = Math.floor((COLS - prompt.length / 2 - 1) / 2);
+        const py = Math.floor(ROWS / 2);
+        if (py >= 0 && py < ROWS) {
+          for (let i = 0; i < prompt.length && px + Math.floor(i/2) < COLS; i += 2) {
+            const col = px + Math.floor(i/2);
+            if (col >= 0 && col < COLS) g[py][col] = prompt[i] || " ";
+          }
+        }
+        renderGrid(g);
+      }, 200);
+    }
+
+    /* ── start a new game ── */
+    function startGame() {
+      phase  = "playing";
+      kills  = 0;
+      lives  = 3;
+      bugs   = [];
+      flash  = {};
+      player = { x: Math.floor(COLS/2), y: Math.floor(ROWS/2) };
+      if (idleLoop)  clearInterval(idleLoop);
+      if (bugLoop)   clearInterval(bugLoop);
+      if (spawnLoop) clearInterval(spawnLoop);
+
+      killsEl.textContent = "0";
+      pwrEl.textContent   = PWR_CHARS[0];
+      msgEl.textContent   = "WASD / ARROWS — SQUASH PROCESSES";
+
+      // seed 3 bugs off the edges
+      for (let i = 0; i < 3; i++) spawnBug();
+
+      // bug-movement tick
+      bugLoop = setInterval(tick, 420);
+
+      // bug-spawn tick
+      spawnLoop = setInterval(() => {
+        if (phase === "playing" && bugs.length < MAX_BUGS) spawnBug();
+      }, 1600);
+
+      render();
+      gameEl.focus();
+    }
+
+    /* ── spawn one bug on a random edge cell ── */
+    function spawnBug() {
+      const edges = [];
+      for (let x = 0; x < COLS; x++) {
+        edges.push({ x, y: 0 }, { x, y: ROWS - 1 });
+      }
+      for (let y = 1; y < ROWS - 1; y++) {
+        edges.push({ x: 0, y }, { x: COLS - 1, y });
+      }
+      const free = edges.filter(
+        p => !(p.x === player.x && p.y === player.y) &&
+             !bugs.find(b => b.x === p.x && b.y === p.y)
+      );
+      if (!free.length) return;
+      const pos = free[rnd(free.length)];
+      bugs.push({ x: pos.x, y: pos.y, ch: BUG_POOL[rnd(BUG_POOL.length)] });
+    }
+
+    /* ── game tick: move bugs ── */
+    function tick() {
+      if (phase !== "playing") return;
+
+      bugs.forEach(bug => {
+        const dx = player.x - bug.x;
+        const dy = player.y - bug.y;
+        let mx = 0, my = 0;
+        if (Math.random() < 0.6) {
+          if (Math.abs(dx) >= Math.abs(dy)) mx = dx > 0 ? 1 : -1;
+          else                              my = dy > 0 ? 1 : -1;
+        } else {
+          const d = randDir(); mx = d.x; my = d.y;
+        }
+        const nx = clamp(bug.x + mx, 0, COLS - 1);
+        const ny = clamp(bug.y + my, 0, ROWS - 1);
+        const occupied = bugs.find(b => b !== bug && b.x === nx && b.y === ny);
+        if (!occupied) { bug.x = nx; bug.y = ny; }
+        // bug reaches player
+        if (bug.x === player.x && bug.y === player.y) takeDamage(bug);
+      });
+
+      // decay flash cells
+      Object.keys(flash).forEach(k => { flash[k]--; if (flash[k] <= 0) delete flash[k]; });
+
+      render();
+    }
+
+    /* ── player takes a hit ── */
+    function takeDamage(hitBug) {
+      if (phase !== "playing") return;
+      lives = Math.max(0, lives - 1);
+      flash[key(player.x, player.y)] = 4;
+      bugs = bugs.filter(b => b !== hitBug);
+      pwrEl.textContent = PWR_CHARS[3 - lives];
+      if (lives <= 0) { gameOver(); return; }
+      msgEl.textContent = "BREACH! PWR:" + lives + "/3 — REGROUP!";
+    }
+
+    /* ── game over ── */
+    function gameOver() {
+      phase = "dead";
+      clearInterval(bugLoop);
+      clearInterval(spawnLoop);
+      pwrEl.textContent   = PWR_CHARS[3];
+      msgEl.textContent   = kills + " KILLS — SYSTEM FAIL — [R] RESTART";
+      render();
+    }
+
+    /* ── win ── */
+    function winGame() {
+      phase = "win";
+      clearInterval(bugLoop);
+      clearInterval(spawnLoop);
+      msgEl.textContent   = "ALL " + WIN_KILLS + " PROCESSES KILLED — [R] REPLAY";
+      render();
+    }
+
+    /* ── move player ── */
+    function movePlayer(dx, dy) {
+      if (phase !== "playing") return;
+      const nx = clamp(player.x + dx, 0, COLS - 1);
+      const ny = clamp(player.y + dy, 0, ROWS - 1);
+      const bi = bugs.findIndex(b => b.x === nx && b.y === ny);
+      if (bi !== -1) {
+        flash[key(nx, ny)] = 2;
+        bugs.splice(bi, 1);
+        kills++;
+        killsEl.textContent = kills;
+        msgEl.textContent = kills % 5 === 0
+          ? "PID_" + (rnd(9000)+1000) + " TERMINATED ×" + kills
+          : "WASD / ARROWS — SQUASH PROCESSES";
+        if (kills >= WIN_KILLS) { winGame(); return; }
+      }
+      player.x = nx;
+      player.y = ny;
+      render();
+    }
+
+    /* ── render game grid ── */
+    function render() {
+      const g = buildGrid();
+      bugs.forEach(bug => {
+        const k = key(bug.x, bug.y);
+        g[bug.y][bug.x] = flash[k] ? SQUASH : bug.ch;
+      });
+      // flash cells not overlapping a bug (squash residue)
+      Object.keys(flash).forEach(k => {
+        const [fx, fy] = k.split(",").map(Number);
+        if (!bugs.find(b => b.x === fx && b.y === fy) && fy < ROWS && fx < COLS)
+          g[fy][fx] = SQUASH;
+      });
+      // player — flicker if hit
+      const pk = key(player.x, player.y);
+      g[player.y][player.x] = flash[pk] ? "!" : PLAYER;
+      renderGrid(g);
+    }
+
+    /* ── keyboard handler ── */
+    const KEYMAP = {
+      ArrowUp: [0,-1], w:[0,-1], W:[0,-1],
+      ArrowDown:[0,1], s:[0,1], S:[0,1],
+      ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],
+      ArrowRight:[1,0],d:[1,0], D:[1,0],
+    };
+    function onKey(e) {
+      if (phase === "idle") { startGame(); return; }
+      if (phase === "dead" || phase === "win") {
+        if (e.key === "r" || e.key === "R" || e.key === " " || e.key === "Enter") startGame();
+        return;
+      }
+      const dir = KEYMAP[e.key];
+      if (dir) { e.preventDefault(); movePlayer(dir[0], dir[1]); }
+    }
+
+    gameEl.addEventListener("keydown", onKey);
+    gameEl.addEventListener("click",   () => {
+      gameEl.focus();
+      if (phase === "idle") startGame();
+    });
+    // also listen on document so arrows work without explicit focus on the widget
+    document.addEventListener("keydown", e => {
+      if (phase === "playing" && document.activeElement !== gameEl &&
+          KEYMAP[e.key]) {
+        e.preventDefault();
+        movePlayer(KEYMAP[e.key][0], KEYMAP[e.key][1]);
+      }
+    });
+
+    /* ── boot into idle scene ── */
+    idleScene();
+  }
 })();
 
 /* ═══════════════════════════════════════════════════
@@ -665,5 +941,9 @@ function initGameEnvironment() {
   animateCat();
 }
 
-// Call this inside your existing startAnimations() function
-// initGameEnvironment();
+
+// Mac-style game environment — Cyber Cat + Rocket parallax
+// Called on DOMContentLoaded so DOM elements exist
+document.addEventListener("DOMContentLoaded", function () {
+  initGameEnvironment();
+});

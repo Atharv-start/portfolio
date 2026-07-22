@@ -1,0 +1,17 @@
+{
+  "name": "scroll-animations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scroll-driven animations with anime.js — 6-section portfolio showcase",
+  "scripts": {
+    "dev":     "vite --host",
+    "build":   "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "animejs": "^3.2.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
