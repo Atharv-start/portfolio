@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════
+   DEEP-SPACE SOLAR SYSTEM BACKGROUND
+   ═══════════════════════════════════════════════════ */
+#solar-system-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.solar-galaxy-layer {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.solar-orbits-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   3D SPIRAL SCROLL CHOREOGRAPHY (ZERO DATA HIDDEN)
+   ═══════════════════════════════════════════════════ */
+#main-content {
+  perspective: 1400px;
+  overflow-x: clip;
+}
+
+.spiral-stage {
+  position: relative;
+  transform-style: preserve-3d;
+  scroll-margin-top: 48px;
+}
+
+.spiral-stage-inner {
+  width: 100%;
+  max-width: 1140px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+
+@media (min-width: 1140px) {
+  .spiral-stage.spiral-arc-right:not(#hero) .spiral-stage-inner {
+    padding-left: 2.2%;
+  }
+  .spiral-stage.spiral-arc-left .spiral-stage-inner {
+    padding-right: 2.2%;
+  }
+}
+
+.spiral-arc-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Keyboard / accessibility guarantee: focused sections snap sharp & foreground */
+.spiral-stage:focus-within .spiral-stage-inner,
+.spiral-arc-card:focus-within {
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 40 !important;
+}
+
+/* ScrollReveal integration inside section headers */
+.section-title-reveal {
+  margin: 0 0 0.5rem 0 !important;
+}
+.section-title-reveal .section-title {
+  margin-bottom: 0;
+}
+.section-title-reveal .scroll-reveal-piece {
+  background: linear-gradient(
+    135deg,
+    var(--text-primary),
+    var(--accent-primary)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ensure React-rendered items are never trapped at opacity: 0 */
+.reveal-item,
+.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   REACT BITS SPOTLIGHT & TILTED CARD ADAPTATIONS
+   ═══════════════════════════════════════════════════ */
+.portfolio-spotlight {
+  background: var(--glass-bg-1) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-col);
+  box-shadow: var(--glass-highlight), var(--glass-shadow) !important;
+  border-radius: 18px 16px 18px 14px !important;
+  padding: 0 !important;
+}
+
+[data-theme="light"] .portfolio-spotlight {
+  background: var(--glass-bg-1) !important;
+  border-color: rgba(255, 255, 255, 0.58);
+}
+
+.portfolio-spotlight.detail-card {
+  padding: 1.5rem !important;
+  border-radius: 16px 14px 16px 12px !important;
+}
+
+.portfolio-spotlight.timeline-card {
+  padding: 1.5rem !important;
+}
+
+.portfolio-spotlight.achievement-card {
+  padding: 1.5rem !important;
+  border-radius: 16px 14px 18px 12px !important;
+}
+
+.portfolio-spotlight.terminal-container {
+  border-radius: 14px !important;
+}
+
+/* Hero TiltedCard sizing so aspect-ratio stays 4 / 5 across all breakpoints */
+.hero-photo-wrap {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 4 / 5;
+}
+
+.hero-tilted-shell {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-tilted-shell .tilted-card__body,
+.hero-tilted-shell .tilted-card__face {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-tilted-shell .hero-photo-frame {
+  height: 100%;
+}
+
+/* ═══════════════════════════════════════════════════
+   HELICAL ALTERNATING EXPERIENCE TIMELINE (DESKTOP)
+   ═══════════════════════════════════════════════════ */
+@media (min-width: 901px) {
+  .timeline.timeline-spiral {
+    max-width: 980px;
+    padding-left: 0;
+  }
+
+  .timeline.timeline-spiral::before {
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      var(--accent-primary),
+      var(--accent-pop),
+      var(--accent-secondary)
+    );
+  }
+
+  .timeline.timeline-spiral .timeline-item {
+    width: 46%;
+    margin-bottom: 2.4rem;
+  }
+
+  .timeline.timeline-spiral .spiral-side-left {
+    margin-right: auto;
+  }
+
+  .timeline.timeline-spiral .spiral-side-left .timeline-marker {
+    left: auto;
+    right: calc(-8.7% - 6px);
+  }
+
+  .timeline.timeline-spiral .spiral-side-right {
+    margin-left: auto;
+  }
+
+  .timeline.timeline-spiral .spiral-side-right .timeline-marker {
+    left: calc(-8.7% - 6px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-photo-wrap {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-photo-wrap {
+    max-width: min(82vw, 280px);
+  }
+}
