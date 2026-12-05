@@ -182,13 +182,13 @@ export default function SolarSystemBackground({ theme }) {
         baseScale * 0.85
       );
       if (isLight) {
-        nebula.addColorStop(0, 'rgba(3, 105, 161, 0.09)');
-        nebula.addColorStop(0.45, 'rgba(79, 70, 229, 0.05)');
+        nebula.addColorStop(0, 'rgba(3, 105, 161, 0.05)');
+        nebula.addColorStop(0.45, 'rgba(79, 70, 229, 0.03)');
         nebula.addColorStop(1, 'rgba(238, 241, 248, 0)');
       } else {
-        nebula.addColorStop(0, 'rgba(34, 211, 238, 0.09)');
-        nebula.addColorStop(0.4, 'rgba(24, 34, 86, 0.16)');
-        nebula.addColorStop(0.75, 'rgba(255, 107, 74, 0.04)');
+        nebula.addColorStop(0, 'rgba(34, 211, 238, 0.05)');
+        nebula.addColorStop(0.4, 'rgba(24, 34, 86, 0.10)');
+        nebula.addColorStop(0.75, 'rgba(255, 107, 74, 0.02)');
         nebula.addColorStop(1, 'rgba(5, 6, 14, 0)');
       }
       ctx.fillStyle = nebula;
@@ -247,33 +247,33 @@ export default function SolarSystemBackground({ theme }) {
       // Collect planets + central sun and depth-sort (back to front)
       const renderQueue = [];
 
-      // Central celestial sun/star core
+      // Central celestial sun/star core (contained bloom so foreground text stays crisp)
       renderQueue.push({
         depth: 0,
         draw: () => {
-          const sunRadius = Math.max(18, baseScale * 0.045);
+          const sunRadius = Math.max(14, baseScale * 0.034);
+          const coronaRadius = sunRadius * 2.5;
           const corona = ctx.createRadialGradient(
             cx,
             cy,
-            sunRadius * 0.15,
+            sunRadius * 0.2,
             cx,
             cy,
-            sunRadius * 4.2
+            coronaRadius
           );
           if (isLight) {
-            corona.addColorStop(0, 'rgba(245, 158, 11, 0.78)');
-            corona.addColorStop(0.32, 'rgba(255, 107, 74, 0.28)');
-            corona.addColorStop(0.65, 'rgba(3, 105, 161, 0.12)');
+            corona.addColorStop(0, 'rgba(245, 158, 11, 0.42)');
+            corona.addColorStop(0.38, 'rgba(255, 107, 74, 0.14)');
+            corona.addColorStop(0.72, 'rgba(3, 105, 161, 0.05)');
             corona.addColorStop(1, 'rgba(238, 241, 248, 0)');
           } else {
-            corona.addColorStop(0, 'rgba(255, 240, 200, 0.95)');
-            corona.addColorStop(0.22, 'rgba(245, 158, 11, 0.58)');
-            corona.addColorStop(0.48, 'rgba(255, 107, 74, 0.20)');
-            corona.addColorStop(0.75, 'rgba(34, 211, 238, 0.08)');
+            corona.addColorStop(0, 'rgba(255, 234, 190, 0.68)');
+            corona.addColorStop(0.28, 'rgba(245, 158, 11, 0.26)');
+            corona.addColorStop(0.62, 'rgba(255, 107, 74, 0.08)');
             corona.addColorStop(1, 'rgba(5, 6, 14, 0)');
           }
           ctx.beginPath();
-          ctx.arc(cx, cy, sunRadius * 4.2, 0, Math.PI * 2);
+          ctx.arc(cx, cy, coronaRadius, 0, Math.PI * 2);
           ctx.fillStyle = corona;
           ctx.fill();
 
@@ -326,7 +326,7 @@ export default function SolarSystemBackground({ theme }) {
             g.addColorStop(0, planet.glow);
             g.addColorStop(1, 'transparent');
             ctx.fillStyle = g;
-            ctx.globalAlpha = isLight ? 0.55 : 0.85;
+            ctx.globalAlpha = isLight ? 0.36 : 0.62;
             ctx.fill();
             ctx.restore();
 

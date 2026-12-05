@@ -181,7 +181,7 @@ export default function HeroPhotoFrame() {
           <div className="photo-scanline" aria-hidden="true" />
           <div className="photo-status-badge">
             <span className="status-dot" aria-hidden="true" />
-            <span>ONLINE &mdash; OPEN TO WORK</span>
+            <span>AVAILABLE FOR WORK</span>
           </div>
         </div>
       </TiltedCard>

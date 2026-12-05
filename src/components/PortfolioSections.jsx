@@ -21,7 +21,6 @@ import {
   PROJECTS,
   SKILL_CATEGORIES,
   SKILLS,
-  TAGLINES,
 } from '../data/portfolioData';
 
 function SectionHeader({ tag, title, subtitle }) {
@@ -37,9 +36,9 @@ function SectionHeader({ tag, title, subtitle }) {
         mode="enter"
         effect="rise"
         baseOpacity={0.35}
-        blurStrength={2}
-        duration={0.55}
-        stagger={0.05}
+        blurStrength={1.5}
+        duration={0.38}
+        stagger={0.035}
       >
         {title}
       </ScrollReveal>
@@ -49,58 +48,17 @@ function SectionHeader({ tag, title, subtitle }) {
 }
 
 export function HeroSection({ onNavigate }) {
-  const [typedText, setTypedText] = useState('');
-
-  useEffect(() => {
-    let lineIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let timeoutId = null;
-
-    const tick = () => {
-      const full = TAGLINES[lineIndex];
-      if (!isDeleting) {
-        charIndex++;
-        setTypedText(full.slice(0, charIndex));
-      } else {
-        charIndex--;
-        setTypedText(full.slice(0, charIndex));
-      }
-
-      let delay = 55;
-      if (!isDeleting && charIndex === full.length) {
-        delay = 1800;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        lineIndex = (lineIndex + 1) % TAGLINES.length;
-        delay = 400;
-      } else if (isDeleting) {
-        delay = 28;
-      }
-
-      timeoutId = setTimeout(tick, delay);
-    };
-
-    tick();
-    return () => clearTimeout(timeoutId);
-  }, []);
-
   return (
     <SpiralStage id="hero" ariaLabel="Hero introduction" index={0} isHero={true}>
       <div className="hero-inner">
         <div className="hero-content">
-          <div className="hero-badge">PLAYER ONE READY</div>
+          <div className="hero-badge">SYS.READY // FULL-STACK</div>
           <h1 className="hero-name" aria-label="Atharv Raj Pandab">
             <span className="glitch hero-name-first" data-text="ATHARV">
               ATHARV
             </span>
             <span className="hero-name-last">RAJ PANDAB</span>
           </h1>
-          <div className="hero-tagline" id="hero-tagline" aria-live="polite">
-            {typedText}
-            <span className="cursor" aria-hidden="true" />
-          </div>
 
           <BugSquasher />
 
@@ -113,7 +71,7 @@ export function HeroSection({ onNavigate }) {
                 onNavigate('projects');
               }}
             >
-              <span>View Boss Battles</span>
+              <span>Explore Projects</span>
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -133,7 +91,7 @@ export function HeroSection({ onNavigate }) {
                 onNavigate('contact');
               }}
             >
-              <span>Request Co-op</span>
+              <span>Get in Touch</span>
             </a>
           </div>
 
@@ -172,7 +130,7 @@ export function HeroSection({ onNavigate }) {
       </div>
 
       <div className="scroll-indicator" aria-hidden="true">
-        <span>SCROLL TO ENTER SPIRAL</span>
+        <span>SCROLL TO EXPLORE</span>
         <div className="scroll-arrow" />
       </div>
     </SpiralStage>
@@ -180,23 +138,23 @@ export function HeroSection({ onNavigate }) {
 }
 
 export function AboutSection({ theme }) {
-  const spotColor = theme === 'light' ? '#0369a1' : '#22d3ee';
+  const spotColor = theme === 'light' ? '#4d7c0f' : '#a3e635';
 
   return (
     <SpiralStage id="about" ariaLabel="About Atharv" index={1}>
       <SectionHeader
-        tag="PLAYER_STATS"
-        title="Character Profile"
-        subtitle="A quick scan of the developer behind the code"
+        tag="01 // PROFILE"
+        title="Developer Profile"
+        subtitle="Academic foundation, engineering experience, and core metrics"
       />
       <div className="about-grid">
         <SpiralArcCard index={0}>
           <SpotlightCard
-            className="about-card player-card portfolio-spotlight"
+            className="about-card player-card console-card portfolio-spotlight"
             spotlightColor={spotColor}
-            spotlightSize={320}
-            intensity={0.14}
-            borderGlow={0.55}
+            spotlightSize={280}
+            intensity={0.07}
+            borderGlow={0.32}
             theme={theme}
           >
             <div className="player-card-header">
@@ -218,13 +176,12 @@ export function AboutSection({ theme }) {
             <div className="player-card-body">
               <p>
                 A CS undergraduate at SRM Institute with a 9.53 CGPA and
-                real-world battle scars from{' '}
+                production engineering experience across{' '}
                 <strong>Hyundai Motor India</strong>,{' '}
-                <strong>open-source campaigns</strong>, and{' '}
-                <strong>national hackathon arenas</strong>. I build full-stack
-                applications that solve real problems — from automating workflows
-                with AI to connecting citizens with government schemes. My code
-                ships, my PRs merge, and my systems scale.
+                <strong>open-source repositories</strong>, and{' '}
+                <strong>national hackathons</strong>. I build full-stack
+                applications that solve real problems — from AI workflow
+                automation to civic platforms and monorepo SaaS systems.
               </p>
             </div>
             <div className="player-card-bars">
@@ -247,13 +204,18 @@ export function AboutSection({ theme }) {
           {ABOUT_DETAILS.map((detail, idx) => (
             <SpiralArcCard index={idx + 1} key={detail.title}>
               <SpotlightCard
-                className="detail-card portfolio-spotlight"
-                spotlightColor={idx % 2 === 0 ? spotColor : '#ff6b4a'}
-                spotlightSize={240}
-                intensity={0.12}
-                borderGlow={0.45}
+                className="detail-card console-card portfolio-spotlight"
+                spotlightColor={spotColor}
+                spotlightSize={220}
+                intensity={0.06}
+                borderGlow={0.28}
                 theme={theme}
               >
+                <div className="card-meta-row">
+                  <span className="card-index" aria-hidden="true">
+                    [{String(idx + 1).padStart(2, '0')}]
+                  </span>
+                </div>
                 <h4>{detail.title}</h4>
                 <p>{detail.body}</p>
                 <span className="detail-meta">{detail.meta}</span>
@@ -283,9 +245,9 @@ export function SkillsSection() {
   return (
     <SpiralStage id="skills" ariaLabel="Technical skills" index={2}>
       <SectionHeader
-        tag="SKILL_TREE"
-        title="Tech Arsenal"
-        subtitle="Click any skill node to inspect proficiency"
+        tag="02 // STACK"
+        title="Technical Stack"
+        subtitle="Select any node to inspect proficiency"
       />
       <div className="skills-filter" role="tablist" aria-label="Skill categories">
         {SKILL_CATEGORIES.map((cat) => (
@@ -366,6 +328,9 @@ export function SkillsSection() {
           <span className="skill-popup-level" id="popup-level">
             {selectedSkill ? `Proficiency: ${selectedSkill.level}%` : ''}
           </span>
+          <div className="skill-popup-hint">
+            <span className="kbd-badge">ESC</span> to close
+          </div>
         </div>
       </div>
     </SpiralStage>
@@ -373,14 +338,14 @@ export function SkillsSection() {
 }
 
 export function ExperienceSection({ theme }) {
-  const spotColor = theme === 'light' ? '#0369a1' : '#22d3ee';
+  const spotColor = theme === 'light' ? '#4d7c0f' : '#a3e635';
 
   return (
     <SpiralStage id="experience" ariaLabel="Work experience" index={3}>
       <SectionHeader
-        tag="QUEST_LOG"
-        title="Mission History"
-        subtitle="Completed campaigns and the impact left behind"
+        tag="03 // EXPERIENCE"
+        title="Engineering Log"
+        subtitle="Production internships, open-source contributions, and leadership"
       />
       <div className="timeline timeline-spiral">
         {EXPERIENCES.map((exp, idx) => (
@@ -395,15 +360,20 @@ export function ExperienceSection({ theme }) {
               <div className="marker-dot" />
             </div>
             <SpotlightCard
-              className="timeline-card portfolio-spotlight"
-              spotlightColor={idx === 0 ? '#ff6b4a' : spotColor}
-              spotlightSize={300}
-              intensity={0.13}
-              borderGlow={0.5}
+              className="timeline-card console-card portfolio-spotlight"
+              spotlightColor={spotColor}
+              spotlightSize={280}
+              intensity={0.07}
+              borderGlow={0.32}
               theme={theme}
             >
-              <div className={`quest-badge ${exp.badgeClass}`.trim()}>
-                {exp.badge}
+              <div className="card-meta-row">
+                <div className={`quest-badge ${exp.badgeClass}`.trim()}>
+                  {exp.badge}
+                </div>
+                <span className="card-index" aria-hidden="true">
+                  [{String(idx + 1).padStart(2, '0')}]
+                </span>
               </div>
               <div className="quest-header">
                 <h3>{exp.role}</h3>
@@ -451,7 +421,7 @@ function ProjectLinkIcon({ kind }) {
 
 export function ProjectsSection({ theme }) {
   const [expandedMap, setExpandedMap] = useState({});
-  const spotColor = theme === 'light' ? '#0369a1' : '#22d3ee';
+  const spotColor = theme === 'light' ? '#4d7c0f' : '#a3e635';
 
   const toggleCard = (id) => {
     setExpandedMap((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -460,9 +430,9 @@ export function ProjectsSection({ theme }) {
   return (
     <SpiralStage id="projects" ariaLabel="Projects" index={4}>
       <SectionHeader
-        tag="BOSS_BATTLES"
-        title="Project Dungeons"
-        subtitle="Click a project to reveal the full battle report"
+        tag="04 // PROJECTS"
+        title="Selected Builds"
+        subtitle="Select any build to inspect architecture and outcomes"
       />
       <div className="projects-grid">
         {PROJECTS.map((proj, idx) => {
@@ -471,13 +441,13 @@ export function ProjectsSection({ theme }) {
             <SpiralArcCard key={proj.id} index={idx}>
               <SpotlightCard
                 as="article"
-                className={`project-card portfolio-spotlight revealed ${
+                className={`project-card console-card portfolio-spotlight revealed ${
                   isExpanded ? 'expanded' : ''
                 }`}
-                spotlightColor={idx === 1 ? '#ff6b4a' : spotColor}
-                spotlightSize={320}
-                intensity={0.16}
-                borderGlow={0.62}
+                spotlightColor={spotColor}
+                spotlightSize={280}
+                intensity={0.07}
+                borderGlow={0.35}
                 theme={theme}
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -491,11 +461,16 @@ export function ProjectsSection({ theme }) {
                   className="project-card-front"
                   onClick={() => toggleCard(proj.id)}
                 >
-                  <div className="project-difficulty">
-                    <span className="diff-label">DIFFICULTY</span>
-                    <div className="diff-stars" aria-label={proj.starsLabel}>
-                      {proj.stars}
+                  <div className="card-meta-row">
+                    <div className="project-difficulty">
+                      <span className="diff-label">SCOPE</span>
+                      <div className="diff-stars" aria-label={proj.starsLabel}>
+                        {proj.stars}
+                      </div>
                     </div>
+                    <span className="card-index" aria-hidden="true">
+                      [{String(idx + 1).padStart(2, '0')}]
+                    </span>
                   </div>
                   <h3 className="project-name">{proj.name}</h3>
                   <p className="project-subtitle">{proj.subtitle}</p>
@@ -505,24 +480,27 @@ export function ProjectsSection({ theme }) {
                     ))}
                   </div>
                   <div className="project-expand-hint">
-                    {isExpanded
-                      ? 'Battle report unlocked ↓'
-                      : 'Click to expand battle report →'}
+                    <span>
+                      {isExpanded ? 'Spec open ↓' : 'Inspect spec →'}
+                    </span>
+                    <span className="kbd-badge" aria-hidden="true">
+                      {isExpanded ? 'OPEN' : 'ENTER'}
+                    </span>
                   </div>
                 </div>
 
                 <div className="project-card-detail">
                   <div className="battle-report">
                     <div className="report-section">
-                      <h4>The Challenge</h4>
+                      <h4>Problem</h4>
                       <p>{proj.challenge}</p>
                     </div>
                     <div className="report-section">
-                      <h4>The Approach</h4>
+                      <h4>Architecture</h4>
                       <p>{proj.approach}</p>
                     </div>
                     <div className="report-section">
-                      <h4>The Result</h4>
+                      <h4>Outcome</h4>
                       <p>
                         {proj.resultPrefix}
                         {proj.resultStrong && <strong>{proj.resultStrong}</strong>}
@@ -553,7 +531,7 @@ export function ProjectsSection({ theme }) {
                       setExpandedMap((prev) => ({ ...prev, [proj.id]: false }));
                     }}
                   >
-                    Collapse ↑
+                    Close ↑
                   </button>
                 </div>
               </SpotlightCard>
@@ -566,32 +544,32 @@ export function ProjectsSection({ theme }) {
 }
 
 export function AchievementsSection({ theme }) {
-  const spotMap = {
-    legendary: '#ff6b4a',
-    epic: '#818cf8',
-    rare: theme === 'light' ? '#0369a1' : '#22d3ee',
-  };
+  const spotColor = theme === 'light' ? '#4d7c0f' : '#a3e635';
 
   return (
     <SpiralStage id="achievements" ariaLabel="Achievements" index={5}>
       <SectionHeader
-        tag="TROPHY_ROOM"
-        title="Achievement Unlocked"
-        subtitle="Credentials collected along the journey"
+        tag="05 // CREDENTIALS"
+        title="Honors & Milestones"
+        subtitle="Competitive hackathons, client deliveries, and certifications"
       />
       <div className="achievements-grid">
         {ACHIEVEMENTS.map((ach, idx) => (
           <SpiralArcCard key={ach.title} index={idx}>
             <SpotlightCard
-              className="achievement-card portfolio-spotlight revealed"
+              className="achievement-card console-card portfolio-spotlight revealed"
               data-rarity={ach.rarity}
-              spotlightColor={spotMap[ach.rarity]}
-              spotlightSize={250}
-              intensity={0.14}
-              borderGlow={0.55}
+              spotlightColor={spotColor}
+              spotlightSize={240}
+              intensity={0.07}
+              borderGlow={0.32}
               theme={theme}
             >
-              <div className="achievement-glow" aria-hidden="true" />
+              <div className="card-meta-row card-meta-row--center">
+                <span className="card-index" aria-hidden="true">
+                  [{String(idx + 1).padStart(2, '0')}]
+                </span>
+              </div>
               <h4>{ach.title}</h4>
               <p>{ach.desc}</p>
               <span className="achievement-meta">{ach.meta}</span>
@@ -605,22 +583,22 @@ export function AchievementsSection({ theme }) {
 }
 
 export function ContactSection({ theme }) {
-  const spotColor = theme === 'light' ? '#0369a1' : '#22d3ee';
+  const spotColor = theme === 'light' ? '#4d7c0f' : '#a3e635';
 
   return (
     <SpiralStage id="contact" ariaLabel="Contact" index={6}>
       <SectionHeader
-        tag="SEND_MESSAGE"
-        title="Open Communication Channel"
-        subtitle="Ready to team up? Drop a message through the terminal."
+        tag="06 // CONNECT"
+        title="Open Communication"
+        subtitle="Direct channels and terminal contact"
       />
       <SpiralArcCard index={0}>
         <SpotlightCard
-          className="terminal-container portfolio-spotlight revealed"
+          className="terminal-container console-card portfolio-spotlight revealed"
           spotlightColor={spotColor}
-          spotlightSize={360}
-          intensity={0.11}
-          borderGlow={0.45}
+          spotlightSize={320}
+          intensity={0.06}
+          borderGlow={0.3}
           theme={theme}
         >
           <div className="terminal-header">
@@ -684,8 +662,11 @@ export function ContactSection({ theme }) {
                 href={`mailto:${CONTACT_INFO.email}`}
                 className="terminal-cta"
               >
-                send_message --to atharv --subject &quot;Let&apos;s Connect&quot; ↵
+                send_message --to atharv --subject &quot;Let&apos;s Connect&quot;
               </a>
+              <span className="kbd-badge" aria-hidden="true">
+                ↵
+              </span>
             </div>
           </div>
         </SpotlightCard>

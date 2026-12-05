@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { TAGLINES } from '../data/portfolioData';
 
 const COLS = 26;
 const ROWS = 9;
@@ -50,10 +51,46 @@ function formatGrid(g) {
 
 export default function BugSquasher() {
   const gameRef = useRef(null);
+  const [typedText, setTypedText] = useState('');
   const [screenText, setScreenText] = useState('');
   const [killsDisplay, setKillsDisplay] = useState(0);
   const [pwrDisplay, setPwrDisplay] = useState(PWR_CHARS[0]);
   const [msgDisplay, setMsgDisplay] = useState('[ CLICK OR PRESS ANY KEY ]');
+
+  useEffect(() => {
+    let lineIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let timeoutId = null;
+
+    const tick = () => {
+      const full = TAGLINES[lineIndex];
+      if (!isDeleting) {
+        charIndex++;
+        setTypedText(full.slice(0, charIndex));
+      } else {
+        charIndex--;
+        setTypedText(full.slice(0, charIndex));
+      }
+
+      let delay = 55;
+      if (!isDeleting && charIndex === full.length) {
+        delay = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        lineIndex = (lineIndex + 1) % TAGLINES.length;
+        delay = 400;
+      } else if (isDeleting) {
+        delay = 28;
+      }
+
+      timeoutId = setTimeout(tick, delay);
+    };
+
+    tick();
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   const stateRef = useRef({
     phase: 'idle',
@@ -314,10 +351,27 @@ export default function BugSquasher() {
         <span className="tg-dot tg-r" />
         <span className="tg-dot tg-y" />
         <span className="tg-dot tg-g" />
-        <span className="tg-name">debug.exe</span>
+        <span className="tg-name">atharv@portfolio — debug.exe</span>
         <span className="tg-blinker" aria-hidden="true">
           █
         </span>
+      </div>
+      <div className="tg-terminal-feed" id="hero-tagline" aria-live="polite">
+        <div className="tg-cmd-line">
+          <span className="tg-prompt" aria-hidden="true">
+            atharv@portfolio ~ %
+          </span>
+          <span className="tg-cmd-text">cat profile.status</span>
+        </div>
+        <div className="tg-output-line">
+          <span className="tg-output-prefix" aria-hidden="true">
+            &gt;
+          </span>
+          <span className="tg-typed">
+            {typedText}
+            <span className="cursor" aria-hidden="true" />
+          </span>
+        </div>
       </div>
       <pre className="tg-screen" id="tg-screen" aria-live="polite" aria-atomic="true">
         {screenText}

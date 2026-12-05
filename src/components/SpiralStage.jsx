@@ -46,9 +46,9 @@ export function SpiralStage({
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
-    mass: 0.45,
+    stiffness: 210,
+    damping: 28,
+    mass: 0.35,
   });
 
   const side = index % 2 === 0 ? 1 : -1;
@@ -148,9 +148,9 @@ export function SpiralArcCard({ index = 0, className = '', children }) {
   });
 
   const smooth = useSpring(scrollYProgress, {
-    stiffness: 170,
-    damping: 24,
-    mass: 0.35,
+    stiffness: 220,
+    damping: 26,
+    mass: 0.3,
   });
 
   const side = index % 2 === 0 ? -1 : 1;

@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { NAV_ITEMS, XP_LEVELS } from '../data/portfolioData';
 
 const LOADER_MESSAGES = [
-  'INITIALIZING SYSTEMS...',
-  'LOADING SKILL TREE...',
-  'CALIBRATING SOLAR ORBITS...',
-  'MAPPING 3D SPIRAL FLOW...',
+  'BOOTING WORKSPACE...',
+  'LOADING STACK INDEX...',
+  'CALIBRATING ORBITS...',
+  'MOUNTING SPIRAL STAGE...',
   'READY.',
 ];
 
@@ -70,19 +70,29 @@ export function LoadingScreen({ onReady }) {
 export function XPBar() {
   const [progress, setProgress] = useState(0);
   const [label, setLabel] = useState(XP_LEVELS[0].label);
+  const [sector, setSector] = useState('SEC 01/07');
 
   useEffect(() => {
     const updateXP = () => {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       setProgress(pct);
       let currentLabel = XP_LEVELS[0].label;
       for (const level of XP_LEVELS) {
         if (pct >= level.threshold) currentLabel = level.label;
       }
       setLabel(currentLabel);
+
+      const sections = document.querySelectorAll('.section');
+      const scrollPos = scrollTop + window.innerHeight / 2.6;
+      let activeIdx = 1;
+      sections.forEach((sec, idx) => {
+        if (scrollPos >= sec.offsetTop) activeIdx = idx + 1;
+      });
+      const total = Math.max(1, sections.length || 7);
+      setSector(`SEC ${String(activeIdx).padStart(2, '0')}/${String(total).padStart(2, '0')}`);
     };
 
     window.addEventListener('scroll', updateXP, { passive: true });
@@ -92,7 +102,9 @@ export function XPBar() {
 
   return (
     <div id="xp-bar-container" aria-label="Exploration progress">
+      <span className="xp-sector">{sector}</span>
       <div id="xp-bar" style={{ '--xp-progress': `${progress}%` }} />
+      <span className="xp-pct">{Math.round(progress)}%</span>
       <span id="xp-text">{label}</span>
     </div>
   );
@@ -260,7 +272,7 @@ export function Footer() {
           Designed &amp; built by <strong>Atharv Raj Pandab</strong> &middot; 2026
         </p>
         <p className="footer-sub">
-          No NPCs were harmed in the making of this portfolio.
+          React + Vite &middot; Scroll or use Tab to navigate sectors.
         </p>
       </div>
     </footer>

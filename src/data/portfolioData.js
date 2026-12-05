@@ -154,6 +154,44 @@ export const EXPERIENCES = [
 
 export const PROJECTS = [
   {
+    id: 'weeverything',
+    name: 'WeEverything',
+    subtitle: 'Full-Stack Super-App SaaS Platform',
+    stars: '★★★★★',
+    starsLabel: '5 out of 5 stars',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'NestJS',
+      'PostgreSQL',
+      'Prisma',
+      'Redis',
+      'Socket.IO',
+    ],
+    challenge:
+      'Users juggle fragmented apps for social networking, real-time messaging, peer-to-peer payments, and daily productivity tools — demanding a unified, fault-tolerant super-app architecture.',
+    approach:
+      'Engineered a TypeScript monorepo (Next.js + NestJS) backed by PostgreSQL, Prisma, and Redis — delivering Socket.IO real-time messaging with read receipts, Clerk + rotating JWT/Argon2id authentication, and atomic transactional wallet operations over a double-entry ledger.',
+    resultPrefix: 'Shipped a ',
+    resultStrong: 'production-deployed',
+    resultSuffix:
+      ' super-app SaaS platform uniting real-time chat, social Moments, ledger-backed wallet transfers, modular mini-apps, and an admin console.',
+    links: [
+      {
+        id: 'proj-weeverything-github',
+        label: 'GitHub',
+        href: 'https://github.com/Atharv-start/weeverything',
+        kind: 'github',
+      },
+      {
+        id: 'proj-weeverything-live',
+        label: 'Live Demo',
+        href: 'https://weeverything-web-chi.vercel.app',
+        kind: 'live',
+      },
+    ],
+  },
+  {
     id: 'ai-pam',
     name: 'AI PAM',
     subtitle: 'AI Powered Assistant Manager',

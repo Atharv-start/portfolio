@@ -2,3 +2,25 @@ node_modules/
 dist/
 .DS_Store
 *.log
+
+# Local agent, IDE, and skill directories
+.agent/
+.agents/
+.claude/
+.roo/
+.roocode/
+.gemini/
+.gsd/
+.ralph/
+.cursor/
+.antigravity/
+skills/
+.skills/
+workflows/
+.workflows/
+adapters/
+scripts/
+GSD-STYLE.md
+PROJECT_RULES.md
+model_capabilities.yaml
+VERSION
